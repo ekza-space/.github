@@ -1,12 +1,8 @@
-# Follow a request through Ekza Space
+# Ekza Space architecture
 
-[Community home](https://github.com/ekza-space) · [По-русски](architecture.ru.md) · [Service map](map.en.svg)
+[System map](README.md) · [RU](architecture.ru.md)
 
-## A guest joins a room
-
-1. The [Space client](https://space.ekza.io/space/1) runs React Three Fiber, Three.js and Rapier. The iOS and Android shells display the web client. A separate offline experience has its own build.
-2. The client opens Socket.IO and requests membership. The [Rust service](https://github.com/ekza-space/ekza-rust-server/blob/main/src/realtime/mod.rs) checks the room ID, records presence and sends a snapshot. Guests can chat and move without signing a wallet challenge.
-3. For an edit to a shared room document the server checks authority and the previous revision. [The room store](https://github.com/ekza-space/ekza-rust-server/blob/main/src/store.rs) saves a new revision before broadcast. A rental, a local draft and a shared sandbox use separate rules.
+## Protocols and validation
 
 | Contract | Producer | Consumer | Compatibility check |
 | --- | --- | --- | --- |
@@ -16,6 +12,12 @@
 | [Character turn](https://github.com/wotori/Kepos/tree/main/tools/kepos-core/npc) | Guide and Kepos NPC | A single dialogue in the hall | Speaker, target, validated decision and current memory |
 | Compute v1 · local pilot | Guide and enrolled agents | [Regional scheduler](https://github.com/ekza-space/ekza-rust-server/tree/007662682766d02cff8f2d0ad6ddc0d2e53a26b6/src/bin/compute) | Installation grant, session epoch, assignment number and deadline |
 
+## A guest joins a room
+
+1. The [Space client](https://space.ekza.io/space/1) runs React Three Fiber, Three.js and Rapier. The iOS and Android shells display the web client. A separate offline experience has its own build.
+2. The client sends `join-space` over Socket.IO. The [Rust service](https://github.com/ekza-space/ekza-rust-server/blob/main/src/realtime/mod.rs) checks the room ID, returns the roster in `existing clients` and confirms the join with `presence ready`. Guests can chat and move without signing a wallet challenge.
+3. For a `room program update`, the server checks edit access and compares `serverRevision` with its stored revision. A stale write returns `stale_revision` and the current state. [The room store](https://github.com/ekza-space/ekza-rust-server/blob/main/src/store.rs) saves a new revision before broadcast. A rental, a local draft and a shared sandbox use separate rules.
+
 ## An avatar arrives in the hall
 
 [Studio](https://github.com/ekza-space/ekza-studio) edits a character. The [Hub library](https://hub.ekza.io/library/) exposes available models. The Registry service manages account permissions and approved versions for each application. The selected SDK checks the download for its platform. The [browser renderer](https://github.com/ekza-space/ekza-avatar-renderer) displays the model. The room server separately checks whether the player may wear it.
@@ -24,7 +26,9 @@ Hub and Registry are hosted services. To start locally, choose a bundled avatar.
 
 ## A creator adds a game
 
-Develop a scene in a separate repository. Export a session, scene and HUD, then publish the release files to a static host. Place the manifest in Room Builder and save the room if you have edit access. The room keeps the selected release when you publish a newer one. [Try the smallest example](https://github.com/ekza-space/space-game-sdk/blob/main/examples/pulse-cube.mjs).
+1. Start with [Pulse Cube](https://github.com/ekza-space/space-game-sdk/blob/main/examples/pulse-cube.mjs). Export `createExperience` with `createSession`, `Scene` and `Hud`.
+2. Build the game with the Game SDK and upload the release directory to a static HTTPS host.
+3. In **Room Builder → Games**, paste the manifest URL and select **Verify and place**. Save the room with edit access. The room stores the SHA-256 digest of that release. Publishing a new build leaves existing rooms on their selected version.
 
 A reviewed first-party game portal can launch a separately built web game. Community games use the isolated experience player.
 
@@ -39,7 +43,3 @@ The integration suite uses two simulated generation backends. Live volunteer rou
 ## Where Solana fits
 
 The room server reads [Space configuration and ownership](https://github.com/ekza-space/solana-ekza-space) over RPC. A guest needs no wallet to join. Wallet signatures and on-chain access checks matter when editing an owned space. [Stellar](https://github.com/ekza-space/solana-stellar) separately describes collaborative universes, asset lineage and release shares. Neither system grants Compute rewards.
-
-## Maintaining the map
-
-Update the matching row above when a protocol changes. Edit labels and links in both profile READMEs. Run `node scripts/map.mjs` from the repository root to regenerate both diagrams. Keep private deployment addresses, identifiers and credentials out of these pages.
