@@ -43,3 +43,7 @@ The integration suite uses two simulated generation backends. Live volunteer rou
 ## Where Solana fits
 
 The room server reads [Space configuration and ownership](https://github.com/ekza-space/solana-ekza-space) over RPC. A guest needs no wallet to join. Wallet signatures and on-chain access checks matter when editing an owned space. [Stellar](https://github.com/ekza-space/solana-stellar) separately describes collaborative universes, asset lineage and release shares. Neither system grants Compute rewards.
+
+### [Ekza Compute · Devnet](https://github.com/ekza-space/solana-ekza-compute/releases/tag/v0.1.0)
+
+In a [separate experiment](https://github.com/ekza-space/solana-ekza-compute/blob/v0.1.0/docs/protocol.md), the local PostgreSQL journal exports a sealed summary without message text. A trusted crank submits cumulative counts. The program limits spending and prevents duplicate transfers. Task execution is verified off-chain. Acknowledged donations use a separate record. Trial issuance is closed. Local wallet pairing does not authorize payouts.
