@@ -2,16 +2,16 @@
 
 Ekza Space — платформа для общих 3D-миров в браузере, на iOS и Android. Разработчики могут самостоятельно публиковать игры и добавлять их в комнату по ссылке.
 
-[Открыть Space](https://space.ekza.io/space/1) · [Архитектура](architecture.ru.md) · [Game SDK](https://github.com/ekza-space/space-game-sdk) · [EN](https://github.com/ekza-space)
+[Открыть Space](https://space.ekza.io/space/1) · [Исходный код](https://github.com/ekza-space/space) · [История проекта](https://github.com/ekza-space/space/blob/main/docs/history.md) · [Архитектура](architecture.ru.md) · [Game SDK](https://github.com/ekza-space/space-game-sdk) · [EN](https://github.com/ekza-space)
 
 ## Карта системы
 
 | Функция | Компоненты | Интерфейс |
 | --- | --- | --- |
-| Мультиплеер | Клиент Space ↔ [Сервер комнат](https://github.com/ekza-space/ekza-rust-server) | Socket.IO для присутствия, движения и чата |
+| Мультиплеер | [Клиент Space](https://github.com/ekza-space/space/blob/main/src/realtime/protocol.ts) ↔ [Сервер комнат](https://github.com/ekza-space/ekza-rust-server) | Socket.IO для присутствия, движения и чата |
 | Редактирование комнат | Сервер комнат → [Программа Space](https://github.com/ekza-space/solana-ekza-space) | Solana RPC для проверки владельца и прав редактора |
 | Аватары | [Hub](https://hub.ekza.io/library/) и [SDK](https://github.com/ekza-space/ekza-stellar-sdk/tree/main/src/catalog) → Registry | HTTPS для загрузки одобренных версий моделей |
-| Отображение моделей | Клиент Space → [Avatar Renderer](https://github.com/ekza-space/ekza-avatar-renderer) | Модели GLB и VRM в React Three Fiber |
+| Отображение моделей | [Клиент Space](https://github.com/ekza-space/space/tree/main/src/engine) → [Avatar Renderer](https://github.com/ekza-space/ekza-avatar-renderer) | Модели GLB и VRM в React Three Fiber |
 | Игры | Проигрыватель Space → сборки [Game SDK](https://github.com/ekza-space/space-game-sdk) | Манифест закрепляет версию игры за комнатой |
 | Диалоги персонажей | Guide ↔ [Kepos NPC](https://github.com/wotori/Kepos/tree/main/tools/kepos-core/npc) | Контекст диалога и решения персонажа |
 

@@ -10,12 +10,12 @@
 | [Avatar releases](https://github.com/ekza-space/ekza-stellar-sdk/tree/main/src/catalog) | Hosted Registry | TypeScript, Swift and Bevy SDKs | Target application, release and file digest |
 | Game module | [Game SDK](https://github.com/ekza-space/space-game-sdk) | Space experience player | Manifest and release hashes, supported capabilities |
 | [Character turn](https://github.com/wotori/Kepos/tree/main/tools/kepos-core/npc) | Guide and Kepos NPC | A single dialogue in the hall | Speaker, target, validated decision and current memory |
-| Compute v1 · local pilot | Guide and enrolled agents | [Regional scheduler](https://github.com/ekza-space/ekza-rust-server/tree/007662682766d02cff8f2d0ad6ddc0d2e53a26b6/src/bin/compute) | Installation grant, session epoch, assignment number and deadline |
+| [Compute v1](https://github.com/ekza-space/space/blob/main/docs/compute/openapi.yaml) · local pilot | Guide and enrolled agents | [Regional scheduler](https://github.com/ekza-space/ekza-rust-server/tree/007662682766d02cff8f2d0ad6ddc0d2e53a26b6/src/bin/compute) | Installation grant, session epoch, assignment number and deadline |
 
 ## A guest joins a room
 
-1. The [Space client](https://space.ekza.io/space/1) runs React Three Fiber, Three.js and Rapier. The iOS and Android shells display the web client. A separate offline experience has its own build.
-2. The client sends `join-space` over Socket.IO. The [Rust service](https://github.com/ekza-space/ekza-rust-server/blob/main/src/realtime/mod.rs) checks the room ID, returns the roster in `existing clients` and confirms the join with `presence ready`. Guests can chat and move without signing a wallet challenge.
+1. The [Space client](https://github.com/ekza-space/space/tree/main/src/engine) runs React Three Fiber, Three.js and Rapier. The iOS and Android shells display the web client. A separate offline experience has its own build.
+2. The [room client](https://github.com/ekza-space/space/blob/main/src/features/realtime/useRoomSession.ts) sends `join-space` over Socket.IO. The [Rust service](https://github.com/ekza-space/ekza-rust-server/blob/main/src/realtime/mod.rs) checks the room ID, returns the roster in `existing clients` and confirms the join with `presence ready`. Guests can chat and move without signing a wallet challenge.
 3. For a `room program update`, the server checks edit access and compares `serverRevision` with its stored revision. A stale write returns `stale_revision` and the current state. [The room store](https://github.com/ekza-space/ekza-rust-server/blob/main/src/store.rs) saves a new revision before broadcast. A rental, a local draft and a shared sandbox use separate rules.
 
 ## An avatar arrives in the hall
@@ -36,7 +36,7 @@ A reviewed first-party game portal can launch a separately built web game. Commu
 
 Guide handles common directions locally. For a conversation it supplies recent history for that visitor to Kepos NPC. The character engine prepares the prompt and validates the proposed decision. Guide controls what can appear in the public chat.
 
-In the local Compute pilot, a trusted GPU agent polls for one task. It receives the text only after accepting the assignment. Compute records attempts and delivery events in PostgreSQL. Guide keeps the conversation in its own SQLite database. A retry may use another machine, while one reply ID follows the answer through publication and client confirmation.
+In the [local Compute pilot](https://github.com/ekza-space/space/blob/main/docs/compute/pilot.md), a trusted GPU agent polls for one task. It receives the text only after accepting the assignment. Compute records attempts and delivery events in PostgreSQL. Guide keeps the conversation in its own SQLite database. A retry may use another machine, while one reply ID follows the answer through publication and client confirmation.
 
 The integration suite uses two simulated generation backends. Live volunteer routing, cross-region failover and payments are outside this pilot. The [server test guide](https://github.com/ekza-space/ekza-rust-server/blob/007662682766d02cff8f2d0ad6ddc0d2e53a26b6/docs/compute-pilot.md) covers the isolated database and restart behaviour.
 

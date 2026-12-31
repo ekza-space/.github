@@ -2,16 +2,16 @@
 
 Ekza Space is a platform for shared 3D worlds on the web, iOS and Android. Developers can publish games independently and add them to a room by URL.
 
-[Open Space](https://space.ekza.io/space/1) · [Architecture](https://github.com/ekza-space/.github/blob/main/profile/architecture.md) · [Game SDK](https://github.com/ekza-space/space-game-sdk) · [RU](https://github.com/ekza-space/.github/blob/main/profile/README.ru.md)
+[Open Space](https://space.ekza.io/space/1) · [Source code](https://github.com/ekza-space/space) · [Project history](https://github.com/ekza-space/space/blob/main/docs/history.md) · [Architecture](https://github.com/ekza-space/.github/blob/main/profile/architecture.md) · [Game SDK](https://github.com/ekza-space/space-game-sdk) · [RU](https://github.com/ekza-space/.github/blob/main/profile/README.ru.md)
 
 ## System map
 
 | Feature | Components | Interface |
 | --- | --- | --- |
-| Multiplayer | Space client ↔ [Room server](https://github.com/ekza-space/ekza-rust-server) | Socket.IO for presence, movement and chat |
+| Multiplayer | [Space client](https://github.com/ekza-space/space/blob/main/src/realtime/protocol.ts) ↔ [Room server](https://github.com/ekza-space/ekza-rust-server) | Socket.IO for presence, movement and chat |
 | Room editing | Room server → [Space program](https://github.com/ekza-space/solana-ekza-space) | Solana RPC for ownership and editor permissions |
 | Avatars | [Hub](https://hub.ekza.io/library/) and [SDKs](https://github.com/ekza-space/ekza-stellar-sdk/tree/main/src/catalog) → Registry | HTTPS for approved model releases |
-| Rendering | Space client → [Avatar Renderer](https://github.com/ekza-space/ekza-avatar-renderer) | GLB and VRM models in React Three Fiber |
+| Rendering | [Space client](https://github.com/ekza-space/space/tree/main/src/engine) → [Avatar Renderer](https://github.com/ekza-space/ekza-avatar-renderer) | GLB and VRM models in React Three Fiber |
 | Games | Space player → [Game SDK](https://github.com/ekza-space/space-game-sdk) releases | A manifest pins each room to a specific build |
 | NPC dialogue | Guide ↔ [Kepos NPC](https://github.com/wotori/Kepos/tree/main/tools/kepos-core/npc) | Conversation context and character decisions |
 
